@@ -1,0 +1,64 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: "Supabase integration rule for Predio (Expo + React Native)"
+globs: ["**/*.ts", "**/*.tsx"]
+type: "Always"
+---
+
+# 🧠 Supabase – Predio Project Cursor Rule
+
+This rule defines all integration conventions for Supabase in the Predio mobile app, built with Expo and React Native. The project uses Supabase for authentication, database access, storage, and realtime features.
+
+## 🔑 Authentication
+
+- Use Supabase's email/password methods: signInWithPassword, signUp, and signOut.
+- Session state must persist using AsyncStorage via Supabase auth configuration.
+- The Supabase client must be exported from a centralized file (e.g., supabaseClient.ts inside services).
+- onAuthStateChange should be used to sync session changes with Zustand and navigation.
+
+## 🗄️ Database Access
+
+- Always use supabase.from('<table>').select(...) format for queries.
+- Prefer direct access with SQL policies over RPC functions.
+- Queries must validate both data and error values explicitly.
+- Row Level Security (RLS) should be enforced using auth.uid() in all protected tables.
+
+## 📦 Storage
+
+- Use Supabase Storage for user-uploaded files, such as avatars.
+- Buckets (like "avatars") must include RLS policies that restrict access to the file owner.
+- These policies must verify that the object’s owner_id matches auth.uid().
+- Files should be uploaded using a path that includes the user ID, e.g., public/{userId}/avatar.png.
+- File access must use getPublicUrl or signed URLs when privacy is required.
+
+## 🔄 Realtime
+
+- Use supabase.channel to subscribe to changes with postgres_changes for specific tables.
+- Always unsubscribe from Realtime channels on component unmount to prevent memory leaks.
+- Channel filters must specify event type (*), schema (public), and table name.
+- Realtime listeners must be placed inside Zustand stores or dedicated services, never inline in components.
+
+## 📚 AI Prompt Use (Optional)
+
+- If using Supabase to store AI prompts or assistant logic, keep it in a separate "prompts" table.
+- Fields should include role, content, userId, and created_at.
+- Prompt management must be abstracted into services and kept isolated from standard CRUD logic.
+
+## 🧪 Debugging & Logs
+
+- Use Supabase Logs and API history for debugging backend operations.
+- Show user-friendly error messages in the UI; only use console.log for development purposes.
+- Avoid silently failing Supabase calls — always check for errors.
+
+## 🧼 Rules and Conventions
+
+- Do not use Axios or fetch — only use the Supabase client.
+- Do not hardcode table or bucket names inside components — extract as constants if reused.
+- All Supabase responses must be type-safe and validated before use.
+- Never use any types or untyped Supabase responses.
+- All logic tied to Supabase must live inside /services or Zustand stores, not in UI components.
+

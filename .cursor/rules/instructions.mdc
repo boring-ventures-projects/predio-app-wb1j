@@ -1,0 +1,95 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: "Cursor rule for Predio – Expo Router, Supabase, Zustand, Formik/Yup"
+globs: ["**/*.ts", "**/*.tsx"]
+type: "Always"
+---
+
+# 🧠 Predio Project – Cursor AI Rule
+
+This project is a mobile real estate app built using the `boring-template-expo` stack. It supports user flows for authentication, profile management, property listings, and theming. Cursor must adhere to these standards when generating or editing code.
+
+## 🔧 Project Stack
+
+- **Framework**: Expo Router + React Native + TypeScript
+- **Backend**: Supabase (auth, storage, database, realtime)
+- **State Management**: Zustand
+- **UI**: NativeBase + custom Themed components
+- **Forms**: Formik + Yup
+- **Routing**: File-based routing with `(auth)/`, `(private)/`, `(public)/` groups
+- **Theme**: Light/Dark mode via `useColorScheme` and `themeStore`
+
+## 📁 Folder Conventions
+
+- `app/components/`: Shared UI elements (e.g., ThemedText, FormField)
+- `app/services/`: Supabase client, auth logic, file uploads
+- `app/store/`: Zustand stores (e.g., `authStore.ts`, `themeStore.ts`)
+- `app/(auth)/`, `(public)/`, `(private)/`: Route groups handled via Expo Router
+- Naming: use `kebab-case` for folders, `PascalCase` for components, and `camelCase` for variables
+
+## ⚙️ Zustand Rules
+
+- Use one Zustand store per domain (auth, theme, property, etc.)
+- Define initial state and actions inside each store
+- Persist session with `AsyncStorage` for auth
+- Use `useAuthStore` directly to access session data across pages
+
+## 🔐 Auth & Routing
+
+- Auth state is loaded globally using `authStore` and validated in layout components
+- Redirect unauthenticated users away from `(private)/`
+- Use `useRouter()` for programmatic navigation
+- Tabs are configured inside `(private)/` layout with nested stack navigation
+
+## 🔁 Supabase
+
+- Centralize Supabase client (`supabaseClient.ts`)
+- Auth flow uses Supabase `signInWithPassword`, `signUp`, `signOut`
+- Avatar/image uploads use Supabase Storage buckets
+- Profiles are stored in `profiles` table and fetched after login
+- Always validate Supabase responses and handle errors
+
+## ✅ Formik & Yup
+
+- All forms must use Formik with inline `initialValues`, `onSubmit`, and Yup `validationSchema`
+- Use custom `<FormField>` component for consistency in UI and validation
+- Errors must be displayed using Formik's `touched` and `errors` logic
+- Loading states must be handled during async `onSubmit`
+
+## 🎨 Theming
+
+- Themed components include: `ThemedView`, `ThemedText`, `ThemedButton`
+- Color mode handled by `themeStore` (Zustand) and `useColorScheme`
+- Use `useThemeColor` and `useThemedAsset` for accessing theme-aware assets and values
+
+## ✨ UI & Layout
+
+- Use NativeBase components for layout and design
+- Style components using `sx` or `style` props—do not use external stylesheets
+- Components must be mobile responsive via NativeBase or `useWindowDimensions`
+- Handle safe area with `SafeAreaView` and `SafeAreaProvider`
+
+## 🔒 Permissions & Roles
+
+- Currently, user roles like `Explorador` and `Propietario` are not implemented but should be planned
+- Cursor should suggest isolated logic if roles are later added (conditional UIs, gated navigation, backend filtering)
+
+## 🧼 Formatting & Patterns
+
+- Use `Prettier` for code formatting
+- Use `function` keyword for top-level pure functions
+- Use `interface` over `type` for defining structures
+- Avoid enums, class components, and `any` types
+- Use hooks, state slices, and navigation patterns consistently
+
+## 🚫 Avoid
+
+- Do not use Axios – use `supabase` client directly
+- Do not use class components
+- Do not use untyped Zustand stores
+- Do not hardcode paths or Supabase table names – use constants when possible
+
